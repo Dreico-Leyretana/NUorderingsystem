@@ -38,7 +38,7 @@
         android:textSize="@dimen/text_subtitle" />
 
     <EditText
-        android:id="@+id/editUsername"
+        android:id="@+id/edtUsername"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/margin_medium"
@@ -49,7 +49,7 @@
         android:textColor="@color/design_default_color_on_secondary" />
 
     <EditText
-        android:id="@+id/editPassword"
+        android:id="@+id/edtPassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="@dimen/margin_xlarge"

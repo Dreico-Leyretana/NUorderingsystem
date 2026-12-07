@@ -1,8 +1,12 @@
 <resources>
     <string name="app_name">NUorderingsystem</string>
+    <string name="dashboard_title">NU Ordering</string>
+    <string name="welcome_default">Welcome!</string>
+    <string name="welcome_greeting">Welcome, %1$s!</string>
+    <string name="btn_logout">Log out</string>
     <string name="logo_description">NU Logo</string>
-    <string name="login_title">NU Ordering System</string>
-    <string name="login_subtitle">Welcome! Please login to continue.</string>
+    <string name="login_title">Welcome Back!</string>
+    <string name="login_subtitle">Sign in to continue</string>
     <string name="hint_username">Username</string>
     <string name="hint_password">Password</string>
     <string name="btn_login">LOGIN</string>

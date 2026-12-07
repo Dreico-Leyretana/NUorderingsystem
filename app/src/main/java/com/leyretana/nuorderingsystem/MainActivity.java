@@ -1,5 +1,6 @@
 package com.leyretana.nuorderingsystem;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
@@ -8,22 +9,26 @@ import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
 
+
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
-        EditText editUsername = findViewById(R.id.editUsername);
-        EditText editPassword = findViewById(R.id.editPassword);
+        EditText edtUsername = findViewById(R.id.edtUsername);
+        EditText edtPassword = findViewById(R.id.edtPassword);
         Button btnLogin = findViewById(R.id.btnLogin);
 
         btnLogin.setOnClickListener(v -> {
-            String user = editUsername.getText().toString().trim();
-            String pass = editPassword.getText().toString().trim();
-
-            if (user.isEmpty() || pass.isEmpty()) {
-                Toast.makeText(this, "Please enter username and password", Toast.LENGTH_SHORT).show();
+            String username = edtUsername.getText().toString().trim();
+            String password = edtPassword.getText().toString();
+            if (username.equals("student") && password.equals("12345")) {
+                Toast.makeText(MainActivity.this, "Login Successful!", Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this, Dashboard.class);
+                intent.putExtra("username", username);
+                startActivity(intent);
             } else {
-                Toast.makeText(this, "Welcome, " + user + "!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MainActivity.this, "Invalid username or password!", Toast.LENGTH_SHORT).show();
             }
         });
     }
