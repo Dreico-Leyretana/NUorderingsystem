@@ -3,6 +3,7 @@
     <string name="dashboard_title">NU Ordering</string>
     <string name="welcome_default">Welcome!</string>
     <string name="welcome_greeting">Welcome, %1$s!</string>
+    <string name="customer_label">Customer: %1$s</string>
     <string name="btn_logout">Log out</string>
     <string name="logo_description">NU Logo</string>
     <string name="login_title">Welcome Back!</string>

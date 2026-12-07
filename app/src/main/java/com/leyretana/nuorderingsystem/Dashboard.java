@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class Dashboard extends AppCompatActivity {
@@ -53,6 +52,7 @@ public class Dashboard extends AppCompatActivity {
         }
 
         tvWelcomeUser.setText(getString(R.string.welcome_greeting, username));
+        final String customerUsername = username;
 
         // Burger listeners
         btnBurgerPlus.setOnClickListener(v -> {
@@ -104,7 +104,7 @@ public class Dashboard extends AppCompatActivity {
         });
 
         // View Order Button
-        btnViewOrder.setOnClickListener(v -> showOrderSummaryDialog());
+        btnViewOrder.setOnClickListener(v -> openOrderSummary(customerUsername));
 
         // Logout Button
         btnLogout.setOnClickListener(v -> {
@@ -116,54 +116,40 @@ public class Dashboard extends AppCompatActivity {
         });
     }
 
-    private void showOrderSummaryDialog() {
+    private void openOrderSummary(String username) {
         if (burgerQty == 0 && friesQty == 0 && icedTeaQty == 0 && chickenQty == 0) {
             Toast.makeText(this, "Your cart is empty. Please select items to order.", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        StringBuilder summary = new StringBuilder();
+        StringBuilder orderItems = new StringBuilder();
         int totalAmount = 0;
 
         if (burgerQty > 0) {
             int subtotal = burgerQty * PRICE_BURGER;
             totalAmount += subtotal;
-            summary.append("• Burger x").append(burgerQty).append(" = ₱").append(subtotal).append("\n");
+            orderItems.append("Burger x").append(burgerQty).append(" = ₱").append(subtotal).append("\n");
         }
         if (friesQty > 0) {
             int subtotal = friesQty * PRICE_FRIES;
             totalAmount += subtotal;
-            summary.append("• Fries x").append(friesQty).append(" = ₱").append(subtotal).append("\n");
+            orderItems.append("Fries x").append(friesQty).append(" = ₱").append(subtotal).append("\n");
         }
         if (icedTeaQty > 0) {
             int subtotal = icedTeaQty * PRICE_ICED_TEA;
             totalAmount += subtotal;
-            summary.append("• Iced Tea x").append(icedTeaQty).append(" = ₱").append(subtotal).append("\n");
+            orderItems.append("Iced Tea x").append(icedTeaQty).append(" = ₱").append(subtotal).append("\n");
         }
         if (chickenQty > 0) {
             int subtotal = chickenQty * PRICE_CHICKEN;
             totalAmount += subtotal;
-            summary.append("• Chicken x").append(chickenQty).append(" = ₱").append(subtotal).append("\n");
+            orderItems.append("Chicken x").append(chickenQty).append(" = ₱").append(subtotal).append("\n");
         }
 
-        summary.append("\nTotal Amount: ₱").append(totalAmount);
-
-        final int finalTotal = totalAmount;
-        new AlertDialog.Builder(this)
-                .setTitle("Order Summary")
-                .setMessage(summary.toString())
-                .setPositiveButton("Confirm Order", (dialog, which) -> {
-                    Toast.makeText(this, "Order placed successfully! Total: ₱" + finalTotal, Toast.LENGTH_LONG).show();
-                    burgerQty = 0;
-                    friesQty = 0;
-                    icedTeaQty = 0;
-                    chickenQty = 0;
-                    tvBurgerQty.setText("0");
-                    tvFriesQty.setText("0");
-                    tvIcedTeaQty.setText("0");
-                    tvChickenQty.setText("0");
-                })
-                .setNegativeButton("Close", null)
-                .show();
+        Intent intent = new Intent(Dashboard.this, OrderSummary.class);
+        intent.putExtra(OrderSummary.EXTRA_ORDER_ITEMS, orderItems.toString().trim());
+        intent.putExtra(OrderSummary.EXTRA_TOTAL_AMOUNT, totalAmount);
+        intent.putExtra(OrderSummary.EXTRA_CUSTOMER, username);
+        startActivity(intent);
     }
 }
